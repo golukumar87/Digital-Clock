@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Clock Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-elements">
+            <div class="bg-grid"></div>
+            <div class="bg-particles"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Advanced Clock Suite</h1>
+                    <p>Multiplex styles & features</p>
+                </div>
+            </div>
+            
+            <div class="header-info">
+                <div class="system-clock">
+                    <div class="sys-time" id="system-time">00:00:00</div>
+                    <div class="sys-date" id="system-date">Monday, Jan 1, 2024</div>
+                </div>
+                
+                <div class="mode-tabs">
+                    <button class="mode-btn active" id="mode-main">
+                        <i class="fas fa-clock"></i> Main
+                    </button>
+                    <button class="mode-btn" id="mode-world">
+                        <i class="fas fa-globe"></i> World
+                    </button>
+                    <button class="mode-btn" id="mode-alarm">
+                        <i class="fas fa-bell"></i> Alarm
+                    </button>
+                    <button class="mode-btn" id="mode-settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Left Column - Main Clock -->
+            <div class="left-column">
+                <!-- Main Clock Display -->
+                <div class="card-3d main-clock-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-clock"></i> Pickva Clock</h2>
+                        <span class="clock-badge" id="current-clock-style">Analog</span>
+                    </div>
+                    
+                    <div class="clock-display-area">
+                        <div class="clock-display" id="clock-display-area">
+                            <!-- Clock will be rendered here -->
+                        </div>
+                        
+                        <div class="clock-info-panel">
+                            <div class="location-info">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="current-location">Local Time</span>
+                            </div>
+                            <div class="time-display" id="world-time-main">21:25:00</div>
+                            <div class="date-display" id="world-date-main">Monday, Jan 26, 2026</div>
+                            <div class="timezone-info">
+                                Timezone: <span id="current-timezone">UTC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tools -->
+                <div class="card-3d quick-actions">
+                    <h3><i class="fas fa-tools"></i> Quick Tools</h3>
+                    
+                    <div class="actions-grid">
+                        <button class="action-btn" id="toggle-fullscreen">
+                            <i class="fas fa-expand"></i>
+                            <span>Fullscreen</span>
+                        </button>
+                        <button class="action-btn" id="take-screenshot">
+                            <i class="fas fa-camera"></i>
+                            <span>Screenshot</span>
+                        </button>
+                        <button class="action-btn" id="toggle-sound">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Sound</span>
+                        </button>
+                        <button class="action-btn" id="night-mode">
+                            <i class="fas fa-moon"></i>
+                            <span>Night Mode</span>
+                        </button>
+                        <button class="action-btn" id="reset-clock">
+                            <i class="fas fa-redo"></i>
+                            <span>Reset</span>
+                        </button>
+                        <button class="action-btn" id="help-btn">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Column - Styles & World Clocks -->
+            <div class="center-column">
+                <!-- Clock Styles Gallery -->
+                <div class="card-3d styles-gallery">
+                    <div class="gallery-header">
+                        <h2><i class="fas fa-palette"></i> Clock Styles</h2>
+                        <div class="gallery-filter">
+                            <button class="filter-btn active" data-category="all">All</button>
+                            <button class="filter-btn" data-category="analog">Analog</button>
+                            <button class="filter-btn" data-category="digital">Digital</button>
+                            <button class="filter-btn" data-category="special">Special</button>
+                        </div>
+                    </div>
+                    
+                    <div class="styles-container">
+                        <!-- Clock styles will be loaded here -->
+                        <div class="style-card active" data-style="classic-analog" data-category="analog">
+                            <div class="style-preview">
+                                <div class="analog-mini">
+                                    <div class="mini-face"></div>
+                                </div>
+                            </div>
+                            <div class="style-name">Kasan OSMTA</div>
+                            <div class="style-category">Library special</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="modern-analog" data-category="analog">
+                            <div class="style-preview">
+                                <div class="analog-mini modern">
+                                    <div class="mini-face"></div>
+                                </div>
+                            </div>
+                            <div class="style-name">Bureau special</div>
+                            <div class="style-category">Analog</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="minimal-analog" data-category="analog">
+                            <div class="style-preview">
+                                <div class="analog-mini minimal">
+                                    <div class="mini-face"></div>
+                                </div>
+                            </div>
+                            <div class="style-name">Bureau special</div>
+                            <div class="style-category">Analog</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="digital-led" data-category="digital">
+                            <div class="style-preview">
+                                <div class="digital-mini led">88:88</div>
+                            </div>
+                            <div class="style-name">LED Digital</div>
+                            <div class="style-category">Digital</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="digital-lcd" data-category="digital">
+                            <div class="style-preview">
+                                <div class="digital-mini lcd">88:88</div>
+                            </div>
+                            <div class="style-name">LCD Digital</div>
+                            <div class="style-category">Digital</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="digital-neon" data-category="digital">
+                            <div class="style-preview">
+                                <div class="digital-mini neon">88:88</div>
+                            </div>
+                            <div class="style-name">Neon Digital</div>
+                            <div class="style-category">Digital</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="binary-clock" data-category="special">
+                            <div class="style-preview">
+                                <div class="binary-mini">1010 101010</div>
+                            </div>
+                            <div class="style-name">Binary Clock</div>
+                            <div class="style-category">Special</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="roman-clock" data-category="special">
+                            <div class="style-preview">
+                                <div class="roman-mini">XII</div>
+                            </div>
+                            <div class="style-name">Roman Clock</div>
+                            <div class="style-category">Special</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="flip-clock" data-category="special">
+                            <div class="style-preview">
+                                <div class="flip-mini">88</div>
+                            </div>
+                            <div class="style-name">Flip Clock</div>
+                            <div class="style-category">Special</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="word-clock" data-category="special">
+                            <div class="style-preview">
+                                <div class="word-mini">TEN</div>
+                            </div>
+                            <div class="style-name">Word Clock</div>
+                            <div class="style-category">Special</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- World Clocks -->
+                <div class="card-3d world-clocks">
+                    <div class="world-header">
+                        <h2><i class="fas fa-globe"></i> World Clocks</h2>
+                        <div class="world-search">
+                            <input type="text" placeholder="Search timezone..." id="timezone-search">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="clocks-grid">
+                        <div class="world-clock-card" data-timezone="America/New_York">
+                            <div class="city-code">WILD</div>
+                            <div class="world-time">10:55:31</div>
+                            <div class="world-date">Jan 26</div>
+                            <div class="time-diff">4000</div>
+                        </div>
+                        
+                        <div class="world-clock-card" data-timezone="Europe/London">
+                            <div class="city-code">WOLD UPDASH</div>
+                            <div class="world-time">15:55:31</div>
+                            <div class="world-date">Jan 26</div>
+                            <div class="time-diff">4000</div>
+                        </div>
+                        
+                        <div class="world-clock-card" data-timezone="Asia/Dubai">
+                            <div class="city-code">SAUDI</div>
+                            <div class="world-time">15:55:31</div>
+                            <div class="world-date">Jan 26</div>
+                            <div class="time-diff">4000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Alarm & Controls -->
+            <div class="right-column">
+                <!-- Alarm System -->
+                <div class="card-3d alarm-system">
+                    <div class="alarm-header">
+                        <h2><i class="fas fa-bell"></i> Flarm System</h2>
+                        <span class="stat-badge" id="alarms-set">0 Alarms</span>
+                    </div>
+                    
+                    <div class="alarm-controls">
+                        <div class="alarm-input-group">
+                            <input type="time" id="alarm-time" value="07:30" class="time-input">
+                            <input type="text" id="alarm-label" placeholder="Wake up alarm" class="label-input">
+                            <button id="add-alarm" class="add-alarm-btn">
+                                <i class="fas fa-plus"></i> Add Alarm
+                            </button>
+                        </div>
+                        
+                        <div class="alarm-options">
+                            <label class="option-check">
+                                <input type="checkbox" id="repeat-daily" checked> Daily
+                            </label>
+                            <label class="option-check">
+                                <input type="checkbox" id="weekdays-only" checked> Weekdays
+                            </label>
+                            <label class="option-check">
+                                <input type="checkbox" id="snooze-enabled" checked> Snooze
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="alarms-list" id="alarms-list">
+                        <!-- Alarms will be listed here -->
+                        <div class="no-alarms">No active alarms. Add your first alarm!</div>
+                    </div>
+                </div>
+
+                <!-- Clock Controls -->
+                <div class="card-3d control-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-sliders-h"></i> Clock Controls</h3>
+                    </div>
+                    
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label>Clock Size</label>
+                            <div class="slider-container">
+                                <input type="range" id="clock-size" min="50" max="150" value="72" class="custom-slider">
+                                <span class="slider-value" id="size-value">72%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Theme Color</label>
+                            <div class="color-selector">
+                                <div class="color-option active" data-color="#00e0ff" style="background: #00e0ff;"></div>
+                                <div class="color-option" data-color="#00ff9d" style="background: #00ff9d;"></div>
+                                <div class="color-option" data-color="#ff0055" style="background: #ff0055;"></div>
+                                <div class="color-option" data-color="#ffaa00" style="background: #ffaa00;"></div>
+                                <div class="color-option" data-color="#ffffff" style="background: #ffffff;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Active Check</label>
+                            <div class="clock-info">
+                                <span id="current-clock-name">Classic Analog</span>
+                                <span class="clock-type" id="current-clock-category">Analog</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Panel -->
+                <div class="card-3d stats-panel">
+                    <h3><i class="fas fa-chart-line"></i> Statistics</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="time-alive">00:03:42</div>
+                                <div class="stat-label">Ljolimov</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="alarms-active">4</div>
+                                <div class="stat-label">Active Alarms</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="clock-styles">10</div>
+                                <div class="stat-label">Clock Styles</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="timezones-viewed">4</div>
+                                <div class="stat-label">Timezones</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <div class="status-bar">
+                <div class="status-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Uptime: <span id="uptime">00:03:42</span></span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Active Alarms: <span id="active-alarms">4</span></span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-globe"></i>
+                    <span>Timezones: <span>4</span></span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-palette"></i>
+                    <span>Styles: <span>10</span></span>
+                </div>
+            </div>
+            
+            <div class="quick-tools">
+                <button class="tool-btn" id="save-session">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="tool-btn" id="load-session">
+                    <i class="fas fa-folder-open"></i> Load
+                </button>
+                <button class="tool-btn" id="export-btn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Modal -->
+    <div id="alarm-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> Alarm!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon">
+                    <i class="fas fa-bell-ring"></i>
+                </div>
+                <div class="modal-message" id="alarm-message">It's time!</div>
+                <div class="modal-time" id="alarm-time-display">00:00</div>
+                <div class="modal-actions">
+                    <button class="modal-btn stop-btn" id="stop-alarm">
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                    <button class="modal-btn snooze-btn" id="snooze-alarm">
+                        <i class="fas fa-bed"></i> Snooze (10m)
+                    </button>
+                    <button class="modal-btn dismiss-btn" id="dismiss-alarm">
+                        <i class="fas fa-times"></i> Dismiss
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notification-container"></div>
+
+    <!-- Audio Elements -->
+    <audio id="alarm-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="click-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas for Background Effects -->
+    <canvas id="bg-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
